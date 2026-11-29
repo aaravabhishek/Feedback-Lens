@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { background: #F3F5F7; color: #14202B; font-family: "Source Sans 3", system-ui, sans-serif; }
+h1, h2, h3, .navbar-brand { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+:focus-visible { outline: 3px solid #2457F5; outline-offset: 2px; }
