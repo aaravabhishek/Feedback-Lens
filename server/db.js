@@ -1,7 +1,6 @@
-import Database from "better-sqlite3";
+import { DatabaseSync } from "node:sqlite";
 
-const db = new Database(new URL("./data.db", import.meta.url).pathname);
-db.pragma("journal_mode = WAL");
+const db = new DatabaseSync(process.env.DB_PATH || new URL("./data.db", import.meta.url).pathname);
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS analyses (
@@ -26,7 +25,7 @@ export function saveAnalysis(text, a) {
        VALUES (?, ?, ?, ?, ?, ?, ?)`
     )
     .run(text, a.sentiment, a.score, a.summary, JSON.stringify(a.topics), a.reply, a.engine);
-  return getAnalysis(info.lastInsertRowid);
+  return getAnalysis(Number(info.lastInsertRowid));
 }
 
 export const getAnalysis = (id) =>
