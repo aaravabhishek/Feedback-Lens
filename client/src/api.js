@@ -16,7 +16,8 @@
 // export const getHistory = () => request("/api/history");
 // export const removeAnalysis = (id) => request(`/api/history/${id}`, { method: "DELETE" });
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "";
+const API_BASE_URL = "https://feedback-lens-api.onrender.com";
+// const API_BASE_URL = import.meta.env.VITE_API_URL || "";
 
 async function request(url, options) {
   const res = await fetch(`${API_BASE_URL}${url}`, options);
